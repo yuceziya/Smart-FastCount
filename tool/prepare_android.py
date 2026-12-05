@@ -54,12 +54,19 @@ def patch_manifest():
     print("Manifest ayarlandi")
 
 
+# Kotlin betiginde import'lar dosyanin en basinda olmali; android { } icinde
+# "java" kelimesi Android eklentisinin java ayarina denk geldigi icin tam ad kullanilamiyor.
+IMPORTS = "import java.io.FileInputStream\nimport java.util.Properties\n\n"
+
+KEYSTORE_LOAD = '''val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {'''
+
 SIGNING_BLOCK = '''
-    val keystoreProperties = java.util.Properties()
-    val keystorePropertiesFile = rootProject.file("key.properties")
-    if (keystorePropertiesFile.exists()) {
-        keystoreProperties.load(java.io.FileInputStream(keystorePropertiesFile))
-    }
 
     signingConfigs {
         create("release") {
@@ -93,9 +100,11 @@ def patch_gradle():
     s, n3 = re.subn(r"\n\s*buildTypes\s*\{", SIGNING_BLOCK, s, count=1)
     s, n4 = re.subn(r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)',
                     RELEASE_SIGNING, s, count=1)
-    if not (n1 and n2 and n3 and n4):
+    s, n5 = re.subn(r"(?m)^android\s*\{", KEYSTORE_LOAD, s, count=1)
+    if not (n1 and n2 and n3 and n4 and n5):
         print(s)
-        sys.exit(f"HATA: build.gradle.kts beklenen bicimde degil ({n1},{n2},{n3},{n4})")
+        sys.exit(f"HATA: build.gradle.kts beklenen bicimde degil ({n1},{n2},{n3},{n4},{n5})")
+    s = IMPORTS + s
     open(p, "w", encoding="utf-8").write(s)
     print("build.gradle.kts ayarlandi: compileSdk/targetSdk", TARGET_SDK, "+ release imzasi")
 

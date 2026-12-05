@@ -11,3 +11,4 @@ test/
 *.jks
 *.keystore
 key.properties
+__pycache__/
