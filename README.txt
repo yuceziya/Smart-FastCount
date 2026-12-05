@@ -1,22 +1,20 @@
-SMART & FAST COUNT (FastCount) - GITHUB'A YUKLENECEK DOSYALAR
+SMART & FAST COUNT (FastCount)
+Nebim V3 icin offline barkodlu sayim uygulamasi (Flutter, Android).
 
-SmartCount reposunun ana dizininde su yapi olmali:
+DERLEME (GitHub Actions)
+  - main dalina her yuklemede APK ve AAB otomatik derlenir:
+    .github/workflows/android.yml
+  - Surum numarasi lib/version.dart icindeki appVersion'dan alinir (YYAA.NN).
+    Play Store versionCode = noktasiz hali (2612.01 -> 261201). Her yeni
+    Play Store yuklemesinde appVersion artirilmalidir.
+  - android/ klasoru depoda tutulmaz; her derlemede tool/prepare_android.py
+    ile olusturulur (com.verimsoft.fastcount, Android 16 / API 36 hedefi).
 
-  assets/
-      error.wav
-      icon_bg.png
-      icon_fg.png
-      icon_full.png
-      logo_mark.png
-      ok.wav
-  lib/
-      data_page.dart
-      main.dart
-      saved_page.dart
-      scan_page.dart
-      settings_page.dart
-  pubspec.yaml
-  codemagic.yaml
+INDIRME
+  - Imzali derlemeler: GitHub > Releases (FastCount-XXXX.XX.apk ve .aab)
+  - Tum derlemeler: GitHub > Actions > ilgili calisma > Artifacts (7 gun saklanir)
 
-Sonra Codemagic > Start new build > workflow "FastCount Android APK".
-APK: Artifacts bolumunden indirilir.
+IMZA (Play Store)
+  GitHub > Settings > Secrets and variables > Actions altinda tanimli olmali:
+    KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+  Keystore dosyasi ve sifreleri asla depoya konmaz.

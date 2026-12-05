@@ -1,0 +1,13 @@
+# Derleme ciktilari
+build/
+.dart_tool/
+out/
+
+# Her derlemede GitHub Actions tarafindan olusturulur
+android/
+test/
+
+# Imza anahtari asla depoya konmaz
+*.jks
+*.keystore
+key.properties
